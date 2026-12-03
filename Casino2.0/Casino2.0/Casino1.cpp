@@ -4,7 +4,8 @@
 #include <ctime>
 #include <vector>
 #include <string>
-#include <unistd.h>
+#include <chrono>
+#include <thread>
 void drawLine(int n, char symbol);
 using namespace std;
 
@@ -30,7 +31,7 @@ bool isUserNew() {
     cin >> choice;
     if(choice!='y'&& choice!='Y' && choice!='N' && choice!='n'){
         cout<<"Invalid";
-        sleep(1);
+        std::this_thread::sleep_for(std::chrono::seconds(1));
     }
 
     }while(choice!='y'&& choice!='Y' && choice!='N' && choice!='n');
@@ -307,7 +308,7 @@ void homeScreen() {
 //save
 
 
-int main() {
+static int runApplication() {
     bool a = true;
     char tuna;
     string playerName;
@@ -377,7 +378,7 @@ void roulette01() {
 
         case '2':
             saveValue();
-            main();
+            runApplication();
             break;
 
         default :
@@ -399,7 +400,7 @@ void roulette03 () {
 
         case '2':
             saveValue();
-            main();
+            runApplication();
             break;
 
         default :
@@ -502,7 +503,7 @@ void deposit(){
             }
             else realCash=true;
         }while(realCash==false);
-               main();
+               runApplication();
 
 }
 //------------------------------------slot---------------------------------------------------------/
@@ -550,7 +551,7 @@ do{
         if (betAmount == 0) {
             cout << "Thank you for playing. Goodbye!";
             saveValue();
-            main();
+            runApplication();
 
         }
 
@@ -726,7 +727,7 @@ do{
         if (betAmount == 0) {
 
              cout << "Thank you for playing. Goodbye!";
-             main();
+             runApplication();
         }
 
         if (betAmount > cash) {
@@ -783,7 +784,7 @@ do{
 }
 }while(!(a==false));
 saveValue();
-main();
+runApplication();
 }
 
 /////////////////////////////////////////////
@@ -863,7 +864,7 @@ void guessing()
         cin >> choice;
     }while(choice =='Y'|| choice=='y');
     saveValue();
-    main();
+    runApplication();
 }
 
 void drawLine(int n, char symbol)
@@ -988,5 +989,9 @@ void coinToss() {
     }
     }while(playAgain == 'y' || playAgain == 'Y');
     saveValue();
-    main();
+    runApplication();
+}
+
+int main() {
+    return runApplication();
 }

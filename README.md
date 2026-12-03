@@ -5,11 +5,11 @@ The Management System 2.0 is designed to handle user data and manage cash balanc
 
 Files
 
-System.cpp: The C++ source code for the management system’s main logic.
+`Casino2.0/Casino2.0/Casino1.cpp`: The C++ source code for the management system’s main logic.
 
-System.exe: The compiled executable of the system.
+`Casino1.exe`: The compiled executable of the system.
 
-System.o: The object file generated from the C++ source code.
+`Casino1.o`: The object file generated from the C++ source code.
 
 cash.txt: Stores the cash balance data.
 
@@ -41,6 +41,12 @@ Exit: The program exits after saving the data.
 
 Usage
 
-Compile System.cpp using a C++ compiler to generate System.exe.
+From the repository root, run these commands on Windows with a C++17-capable MinGW g++:
 
-Run the executable to interact with the system.
+```powershell
+cd Casino2.0/Casino2.0
+g++ -std=c++17 -pedantic-errors Casino1.cpp -o Casino1.exe
+.\Casino1.exe
+```
+
+Run from the source directory so the program can find `cash.txt` and `userdata.txt`. It uses Windows console commands for clearing the screen and pausing.
